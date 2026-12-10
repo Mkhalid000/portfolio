@@ -35,19 +35,30 @@ h1, h2, h3, h4, h5, h6 {
 	font-family: 'Jost', sans-serif !important;
 }
 
-.section {
+/* Home page: one full-screen section per scroll step (CSS scroll snap) */
+.snap-container {
 	height: 100vh;
+	overflow-y: auto;
+	scroll-snap-type: y mandatory;
+	scroll-behavior: smooth;
+	scrollbar-width: none;
+}
+
+.snap-container::-webkit-scrollbar {
+	display: none;
+}
+
+.section {
+	min-height: 100vh;
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	scroll-snap-align: start;
+	scroll-snap-stop: always;
 }
 
 .navbar {
 	z-index: 49 !important;
-}
-
-.fp-watermark {
-	display: none !important;
 }
 
 

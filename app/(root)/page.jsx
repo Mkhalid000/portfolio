@@ -1,5 +1,5 @@
 "use client";
-import ReactFullpage from "@fullpage/react-fullpage";
+import { useEffect } from "react";
 import Image from "next/legacy/image";
 // import "../globals.css";
 import { motion } from "framer-motion";
@@ -21,20 +21,17 @@ import { faDiscord } from "@fortawesome/free-brands-svg-icons";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 
 const MyPage = () => {
-	const fullpageOptions = {
-		licenseKey: "GPL-3",
-		anchors: ["home", "about", "projects", "contact"],
-		scrollingSpeed: 1000,
-		menu: "#sidebar",
-		lockAnchors: false,
-	};
+	// On a fresh load of /#about etc., the sections only exist after the
+	// client-side mount, so scroll to the hash target ourselves.
+	useEffect(() => {
+		const id = window.location.hash.slice(1);
+		if (id) document.getElementById(id)?.scrollIntoView();
+	}, []);
 
 	return (
-		<div>
-			<ReactFullpage
-				render={() => (
+		<div className="snap-container">
 					<>
-						<div className="section">
+						<div id="home" className="section">
 							<div className="mx-auto container grid grid-cols-1 md:grid-cols-3 gap-4 p-10 overflow-hidden md:px-20">
 								<motion.div
 									className="col-span-2 flex flex-col justify-center items-center md:items-start text-center md:text-start"
@@ -83,10 +80,10 @@ const MyPage = () => {
 											delay: 0.4,
 											type: "spring",
 										}}>
-										Hi! I&rsquo;am Khalid, A fullstack developer specializing in
-										modern Web Development with a growing focus on Artificial
-										Intelligence. Passionate about building scalable,
-										user-friendly web applications and exploring AI technologies
+										Hi! I&rsquo;m Khalid, a fullstack developer specializing in
+										modern Web and Mobile App Development with a growing focus on
+										Artificial Intelligence. Passionate about building scalable,
+										user-friendly web and mobile applications and exploring AI technologies
 										such as generative models and LLM integration.
 									</motion.p>
 									<motion.div
@@ -99,7 +96,7 @@ const MyPage = () => {
 										}}>
 										<Button variation="primary">
 											<Link
-												href={"/docs/cv.pdf"}
+												href={"/docs/Khalid_software_engineer.pdf"}
 												target="_blank"
 												rel="noopener noreferrer"
 												download>
@@ -132,7 +129,7 @@ const MyPage = () => {
 								</motion.div>
 							</div>
 						</div>
-						<div className="section">
+						<div id="about" className="section">
 							<div className="relative md:h-screen w-screen gap-4 flex justify-center items-center flex-col overflow-hidden">
 								<div className="z-0 mb-48 md:mb-0  md:absolute top-1/4  md:right-[10%] md:-translate-y-16 ">
 									<motion.div
@@ -198,7 +195,7 @@ const MyPage = () => {
 								</div>
 							</div>
 						</div>
-						<div className="section">
+						<div id="projects" className="section">
 							<div className="relative md:h-screen w-screen gap-4 p-10 flex justify-center items-center flex-col overflow-hidden">
 								<div className="z-0 mb-48 md:mb-0  md:absolute top-1/4  md:right-[10%] md:-translate-y-16 ">
 									<motion.div
@@ -268,7 +265,7 @@ const MyPage = () => {
 								</div>
 							</div>
 						</div>
-						<div className="section">
+						<div id="contact" className="section">
 							<div className="relative md:h-screen w-screen  gap-4 p-10 flex justify-center items-center flex-col overflow-hidden">
 								<div className="z-0 mb-48 md:mb-0  md:absolute top-1/4  md:right-[10%] md:-translate-y-16 ">
 									<motion.div
@@ -397,9 +394,6 @@ const MyPage = () => {
 							</div>
 						</div>
 					</>
-				)}
-				{...fullpageOptions}
-			/>
 		</div>
 	);
 };

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import Me1 from "@/public/image/me1.jpg";
-import Me2 from "@/public/image/me2.jpg";
+import Me2 from "@/public/image/me5.jpg";
 import Me3 from "@/public/image/me3.jpg";
 import Hr from "@/components/Hr";
 
@@ -112,7 +112,7 @@ export default function About() {
 					<p className="text-gray-600 text-justify title text-lg">
 						Hey there, I&rsquo;m Mohammad Khalid, a
 						<span className="text-black font-medium"> Skilled Web Developer</span>{" "}
-						with over <span className="text-black font-medium">1.5+ years</span> of experience in building visually appealing and functional
+						with over <span className="text-black font-medium">2.5+ years</span> of experience in building visually appealing and functional
 						web applications. I specialize in{" "}
 						<span className="text-black font-medium">
 							JavaScript, TypeScript, React, Next.js, redux, and React Native,
